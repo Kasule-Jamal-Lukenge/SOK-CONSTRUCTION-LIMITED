@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Projects - SOK Construction Limited</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #be8528 0%, #be8528 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #be8528 0%, #b48c4c 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,215,0,0.1), rgba(255,237,78,0.1));
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            z-index: 1;
+            position: relative;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            z-index: 1;
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Projects Container */
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Project Card */
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-bottom: 2px solid #e9ecef;
+            transition: background 0.3s ease;
+        }
+
+        .project-header:hover {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .project-info {
+            flex: 1;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            color: #201e1b;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .meta-icon {
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: linear-gradient(45deg, #be8528, #b48c4c);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .expand-icon {
+            font-size: 2rem;
+            color: #be8528;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card.active .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Project Content (Expandable) */
+        .project-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .project-content.expanded {
+            max-height: 5000px;
+        }
+
+        .project-description {
+            padding: 2rem;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .project-description h3 {
+            color: #be8528;
+            margin-bottom: 1rem;
+        }
+
+        .project-description p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Image Gallery Grid */
+        .project-images {
+            padding: 2rem;
+            background: white;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .project-image-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: #f0f0f0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .project-image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-image-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(30,60,114,0.8) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+        }
+
+        .project-image-item:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .image-label {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            cursor: pointer;
+        }
+
+        .image-modal img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            z-index: 2001;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #ffd700;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .images-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .project-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .project-title {
+                font-size: 1.4rem;
+            }
+
+            .project-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .images-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">SOK Construction Ltd</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="recent-projects.html">Recent Projects</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#team">Team</a></li>
+                <li><a href="index.html#location">Location</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Recent Projects</h1>
+            <p>Discover our latest construction achievements. Click on any project to explore detailed images and learn more about our exceptional work.</p>
+        </div>
+    </section>
+
+    <!-- Projects Container -->
+    <div class="projects-container" id="projectsContainer">
+        <!-- Projects will be dynamically loaded here -->
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Project data with images
+        const projects = [
+            {
+                id: 1,
+                title: "Kasangati 6 bedrooms (On-Going)",
+                category: "Residential",
+                location: "Kasangati",
+                duration: "18 months",
+                year: "2025",
+                description: "A state-of-the-art commercial complex featuring modern office spaces, retail areas, and parking facilities. This project showcases our expertise in large-scale commercial construction with sustainable design principles and cutting-edge technology integration.",
+                images: [
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/a.jpg', 
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/b.jpg', 
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/c.jpg', 
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/d.jpg', 
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/e.jpg', 
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/f.jpg', 
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/g.jpg', 
+                    './assets/new-images/Kasangati 6 bedrooms (On Going)/h.jpg'
+            ]
+            },
+            {
+                id: 2,
+                title: "6 Units, 1 Bedroom Apartment Muyenga",
+                category: "Apartments",
+                location: "Muyenga",
+                duration: "14 months",
+                year: "2024",
+                description: "Premium residential development featuring 50 luxury apartments with panoramic river views. Includes modern amenities such as a fitness center, swimming pool, and landscaped gardens. Built with high-quality materials and attention to every detail.",
+                images: ['./assets/new-images/6 Units, 1 Bedroom Apartment Muyenga/a.jpg']
+            },
+            {
+                id: 3,
+                title: "8 units 1 bedroom apartment Kyanja",
+                category: "Apartments",
+                location: "Kyanja",
+                duration: "20 months",
+                year: "2023",
+                description: "A 100,000 sq ft manufacturing plant designed for optimal workflow and efficiency. Features include heavy-duty infrastructure, specialized ventilation systems, and modern safety standards. Built to accommodate advanced manufacturing equipment and processes.",
+                images: ['./assets/new-images/8 units 1 bedroom apartment Kyanja/a.jpg']
+            },
+            {
+                id: 4,
+                title: "Bunamwaya 2 Storey Apartment",
+                category: "Apartments",
+                location: "Bunamwaya",
+                duration: "12 months",
+                year: "2023",
+                description: "Comprehensive restoration of a century-old landmark building, preserving historical architectural elements while modernizing infrastructure and safety systems. This project demonstrates our capability to blend traditional craftsmanship with modern construction techniques.",
+                images: [
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/a.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/b.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/c.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/d.jpg',   
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/e.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/f.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/g.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/h.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/i.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/j.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/k.jpg',
+                    './assets/new-images/Bunamwaya 2 Storey Apartment/l.jpg',
+                ]
+            },
+            {
+                id: 5,
+                title: "Bunga 4 Units Apartment",
+                category: "Apartments",
+                location: "Bunga",
+                duration: "16 months",
+                year: "2023",
+                description: "Modern retail destination spanning 75,000 sq ft with diverse shopping and dining options. Features eco-friendly design, ample parking, and community spaces. Built to LEED standards with sustainable materials and energy-efficient systems.",
+                images: ['./assets/new-images/Bunga 4 Units Apartment/a.jpg',]
+            },
+            {
+                id: 6,
+                title: "Construction Of A 5 Bedroomed Residential In Kasangati",
+                category: "Residential",
+                location: "Kasangati",
+                duration: "10 months",
+                year: "2022",
+                description: "Exclusive gated community of 30 single-family homes featuring custom designs, modern amenities, and scenic lake views. Each home built with premium materials and personalized finishes to meet individual family needs.",
+                images: ['./assets/new-images/Construction Of A 5 Bedroomed Residential In Kasangati/a.jpg']
+            },
+            {
+                id: 7,
+                title: "JP Towers Ntinda",
+                category: "Plaza",
+                location: "Ntinda",
+                duration: "15 months",
+                year: "2022",
+                description: "Smart warehouse facility with automated systems, climate control, and advanced security. Features include high ceilings, loading docks, office spaces, and specialized storage areas designed for technology and logistics operations.",
+                images: [
+                    './assets/new-images/JP Towers Ntinda/a.jpg',
+                    './assets/new-images/JP Towers Ntinda/b.jpg',
+                    './assets/new-images/JP Towers Ntinda/c.jpg',
+                    './assets/new-images/JP Towers Ntinda/d.jpg',   
+                    './assets/new-images/JP Towers Ntinda/e.jpg',
+                    './assets/new-images/JP Towers Ntinda/f.jpg',
+                    './assets/new-images/JP Towers Ntinda/g.jpg',
+                    './assets/new-images/JP Towers Ntinda/h.jpg',
+                    './assets/new-images/JP Towers Ntinda/i.jpg',
+                    './assets/new-images/JP Towers Ntinda/j.jpg',
+                ]
+            },
+            {
+                id: 8,
+                title: "Mukono 7 Bedrooms",
+                category: "Residential",
+                location: "Mukono",
+                duration: "15 months",
+                year: "2022",
+                description: "Smart warehouse facility with automated systems, climate control, and advanced security. Features include high ceilings, loading docks, office spaces, and specialized storage areas designed for technology and logistics operations.",
+                images: [
+                    './assets/new-images/Mukono 7 Bedrooms/a.jpg',
+                    './assets/new-images/Mukono 7 Bedrooms/b.jpg',
+                    './assets/new-images/Mukono 7 Bedrooms/c.jpg'
+                ]
+            }
+        ];
+
+        // Load projects
+        function loadProjects() {
+            const container = document.getElementById('projectsContainer');
+            
+            projects.forEach((project, index) => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'project-card';
+                projectCard.style.animationDelay = `${index * 0.1}s`;
+                
+                projectCard.innerHTML = `
+                    <div class="project-header" onclick="toggleProject(${project.id})">
+                        <div class="project-info">
+                            <div class="project-title">${project.title}</div>
+                            <span class="project-category">${project.category}</span>
+                            <div class="project-meta">
+                                <div class="meta-item">
+                                    <span class="meta-icon">📍</span>
+                                    <span>${project.location}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-icon">⏱️</span>
+                                    <span>Duration: ${project.duration}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-icon">📅</span>
+                                    <span>Completed: ${project.year}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="expand-icon">▼</div>
+                    </div>
+                    
+                    <div class="project-content" id="content-${project.id}">
+                        <div class="project-description">
+                            <h3>Project Overview</h3>
+                            <p>${project.description}</p>
+                        </div>
+                        
+                        <div class="project-images">
+                            <div class="images-grid">
+                                ${project.images.map((img, idx) => `
+                                    <div class="project-image-item" onclick="openImageModal('${img}', '${project.title} - Image ${idx + 1}')">
+                                        <img src="${img}" alt="${project.title} - Image ${idx + 1}"
+                                             onerror="this.src='data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 300&quot;><rect fill=&quot;%23f8f9fa&quot; width=&quot;400&quot; height=&quot;300&quot;/><rect fill=&quot;%231e3c72&quot; x=&quot;50&quot; y=&quot;50&quot; width=&quot;300&quot; height=&quot;150&quot; opacity=&quot;0.1&quot;/><text x=&quot;200&quot; y=&quot;140&quot; text-anchor=&quot;middle&quot; fill=&quot;%231e3c72&quot; font-size=&quot;12&quot; font-weight=&quot;bold&quot;>${project.title}</text><text x=&quot;200&quot; y=&quot;160&quot; text-anchor=&quot;middle&quot; fill=&quot;%23666&quot; font-size=&quot;10&quot;>Image ${idx + 1}</text></svg>'"
+                                             loading="lazy">
+                                        <div class="image-overlay">
+                                            <span class="image-label">View Full Size</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(projectCard);
+            });
+        }
+
+        // Toggle project expansion
+        function toggleProject(projectId) {
+            const content = document.getElementById(`content-${projectId}`);
+            const card = content.closest('.project-card');
+            
+            // Close all other projects
+            document.querySelectorAll('.project-content').forEach(c => {
+                if (c.id !== `content-${projectId}`) {
+                    c.classList.remove('expanded');
+                    c.closest('.project-card').classList.remove('active');
+                }
+            });
+            
+            // Toggle current project
+            content.classList.toggle('expanded');
+            card.classList.toggle('active');
+        }
+
+        // Open image modal
+        function openImageModal(imageSrc, imageTitle) {
+            const modal = document.createElement('div');
+            modal.className = 'image-modal';
+            modal.innerHTML = `
+                <span class="modal-close">&times;</span>
+                <img src="${imageSrc}" alt="${imageTitle}"
+                     onerror="this.src='data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 800 600&quot;><rect fill=&quot;%23f8f9fa&quot; width=&quot;800&quot; height=&quot;600&quot;/><rect fill=&quot;%231e3c72&quot; x=&quot;100&quot; y=&quot;100&quot; width=&quot;600&quot; height=&quot;300&quot; opacity=&quot;0.1&quot;/><text x=&quot;400&quot; y=&quot;280&quot; text-anchor=&quot;middle&quot; fill=&quot;%231e3c72&quot; font-size=&quot;32&quot; font-weight=&quot;bold&quot;>${imageTitle}</text></svg>'">
+            `;
+            
+            document.body.appendChild(modal);
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            const closeModal = () => {
+                document.body.removeChild(modal);
+                document.body.style.overflow = 'auto';
+            };
+            
+            modal.addEventListener('click', closeModal);
+            modal.querySelector('.modal-close').addEventListener('click', closeModal);
+            modal.querySelector('img').addEventListener('click', (e) => e.stopPropagation());
+            
+            document.addEventListener('keydown', function escHandler(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    document.removeEventListener('keydown', escHandler);
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProjects();
+        });
+    </script>
+</body>
+</html>
